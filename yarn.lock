@@ -7519,9 +7519,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@metamask/network-controller@npm:32.0.0":
-  version: 32.0.0
-  resolution: "@metamask/network-controller@npm:32.0.0"
+"@metamask/network-controller@npm:@metamask-previews/network-controller@32.0.0-preview-63e8c0e":
+  version: 32.0.0-preview-63e8c0e
+  resolution: "@metamask-previews/network-controller@npm:32.0.0-preview-63e8c0e"
   dependencies:
     "@metamask/base-controller": "npm:^9.1.0"
     "@metamask/connectivity-controller": "npm:^0.2.0"
@@ -7533,6 +7533,7 @@ __metadata:
     "@metamask/eth-query": "npm:^4.0.0"
     "@metamask/json-rpc-engine": "npm:^10.5.0"
     "@metamask/messenger": "npm:^1.2.0"
+    "@metamask/remote-feature-flag-controller": "npm:^4.2.2"
     "@metamask/rpc-errors": "npm:^7.0.2"
     "@metamask/swappable-obj-proxy": "npm:^2.3.0"
     "@metamask/utils": "npm:^11.9.0"
@@ -7543,7 +7544,7 @@ __metadata:
     reselect: "npm:^5.1.1"
     uri-js: "npm:^4.4.1"
     uuid: "npm:^8.3.2"
-  checksum: 10/263f6355aac3e2014f2d18c2c10b20b83e12823845cf9a12e74dea09d31d5f81be9bd396d9f3b5b7dbaa99ce5ed7f3b0ec4c537656f884f586c349965569ad07
+  checksum: 10/14d363f9c03e264c244f65d193751d2caccc20adc85e66829e42291819238345f306d563e48821410ab9f2ce13f5e15fd1ee7b1bc06ee4c7482104bffa403879
   languageName: node
   linkType: hard
 
@@ -8722,18 +8723,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@metamask/wallet@npm:^2.0.0":
-  version: 2.0.0
-  resolution: "@metamask/wallet@npm:2.0.0"
+"@metamask/wallet@npm:@metamask-previews/wallet@2.0.0-preview-63e8c0e":
+  version: 2.0.0-preview-63e8c0e
+  resolution: "@metamask-previews/wallet@npm:2.0.0-preview-63e8c0e"
   dependencies:
+    "@metamask/approval-controller": "npm:^9.0.1"
     "@metamask/base-controller": "npm:^9.1.0"
     "@metamask/browser-passworder": "npm:^6.0.0"
+    "@metamask/controller-utils": "npm:^12.1.0"
     "@metamask/keyring-controller": "npm:^26.0.0"
     "@metamask/messenger": "npm:^1.2.0"
+    "@metamask/network-controller": "npm:^32.0.0"
     "@metamask/scure-bip39": "npm:^2.1.1"
     "@metamask/storage-service": "npm:^1.0.1"
     "@metamask/utils": "npm:^11.9.0"
-  checksum: 10/f38c50e55e9333b68c1972b898de95bb8681814d851ed2cf4b12f2b58af18b2f0c78d341563d490cbb4258871c2fd134508e0cff4a0b48d179aa46cda0a5c057
+  checksum: 10/694dd6ee4f68fa8b5e466a084d699b7bf1ee5ead7b80dbd3b7c579ce8fc1fd5e540cfb1fa31b2b4ba2052e1a624f7eeaa67eb4bf627c73ea31b91bc463a97d6e
   languageName: node
   linkType: hard
 

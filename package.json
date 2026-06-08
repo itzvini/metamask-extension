@@ -871,5 +871,15 @@
       }
     },
     "version": "v0.3.0"
+  },
+  "previewBuilds": {
+    "@metamask/wallet": {
+      "type": "breaking",
+      "previewVersion": "2.0.0-preview-63e8c0e"
+    },
+    "@metamask/network-controller": {
+      "type": "non-breaking",
+      "previewVersion": "32.0.0-preview-63e8c0e"
+    }
   }
 }
