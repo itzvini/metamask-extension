@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { act, render, screen, waitFor } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
+import { URDecoder } from '@ngraveio/bc-ur';
 import { renderWithProvider } from '../../../../../test/lib/render-helpers-navigate';
 import WebcamUtils from '../../../../helpers/utils/webcam-utils';
 import {
@@ -17,9 +18,11 @@ import { MetaMetricsEventName } from '../../../../../shared/constants/metametric
 import { getEnvironmentType } from '../../../../../shared/lib/environment-type';
 import { CameraPermissionState } from '../../../../contexts/hardware-wallets/constants';
 import EnhancedQrReader from '../enhanced-qr-reader';
+import { QrMismatchedTransactionError } from '../qr-utils/qr-utils';
 import {
   DOMExceptionName,
   PAIRING_EXPECTED_UR_TYPES,
+  SIGNING_EXPECTED_UR_TYPES,
   WebcamErrorType,
   type BaseQrReaderProps,
 } from './base-qr-reader.types';
@@ -45,6 +48,19 @@ jest.mock('../../../../helpers/utils/webcam-utils');
 
 jest.mock('../enhanced-qr-reader');
 
+jest.mock('@ngraveio/bc-ur', () => {
+  const actual = jest.requireActual('@ngraveio/bc-ur');
+  const RealURDecoder = actual.URDecoder;
+  return {
+    ...actual,
+    URDecoder: jest
+      .fn()
+      .mockImplementation((...args: ConstructorParameters<typeof RealURDecoder>) =>
+        new RealURDecoder(...args),
+      ),
+  };
+});
+
 const mockGetEnvironmentType = jest.mocked(getEnvironmentType);
 const mockGetChromiumExtensionCameraSiteSettingsUrl = jest.mocked(
   getChromiumExtensionCameraSiteSettingsUrl,
@@ -54,6 +70,7 @@ const mockGetMozExtensionOriginForDisplay = jest.mocked(
   getMozExtensionOriginForDisplay,
 );
 const mockEnhancedQrReader = jest.mocked(EnhancedQrReader);
+const mockURDecoder = jest.mocked(URDecoder);
 
 const mockCheckStatus = jest.mocked(WebcamUtils.checkStatus);
 const mockQueryCameraPermission = jest.mocked(
@@ -96,6 +113,12 @@ describe('BaseQrReader', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    mockURDecoder.mockImplementation(
+      (...args: ConstructorParameters<typeof URDecoder>) =>
+        new (jest.requireActual('@ngraveio/bc-ur') as typeof import('@ngraveio/bc-ur')).URDecoder(
+          ...args,
+        ),
+    );
     mockGetEnvironmentType.mockReturnValue(ENVIRONMENT_TYPE_FULLSCREEN);
     // @ts-expect-error mocking platform
     global.platform = {
@@ -782,6 +805,63 @@ describe('BaseQrReader', () => {
     expect(
       screen.getByTestId('qr-error-nonUrQrCode-signing'),
     ).toBeInTheDocument();
+  });
+
+  it('renders QrErrorContent when handleSuccess rejects with mismatched transaction', async () => {
+    setupWebcamUtilsSuccess();
+    const mockInstance = {
+      isComplete: jest
+        .fn()
+        .mockReturnValueOnce(false)
+        .mockReturnValueOnce(true),
+      isError: jest.fn().mockReturnValue(false),
+      receivePart: jest.fn(),
+      estimatedPercentComplete: jest.fn().mockReturnValue(1),
+      resultUR: jest.fn().mockReturnValue({ type: 'eth-signature' }),
+    };
+    mockURDecoder.mockImplementation(
+      () => mockInstance as unknown as URDecoder,
+    );
+
+    mockEnhancedQrReader.mockImplementation((({
+      onFrame,
+    }: {
+      onFrame: (data: string) => void;
+    }) => {
+      // eslint-disable-next-line react-hooks/rules-of-hooks
+      useEffect(() => {
+        onFrame('ur:eth-signature/mock-frame');
+      }, [onFrame]);
+      return null;
+    }) as unknown as typeof EnhancedQrReader);
+
+    const handleSuccess = jest
+      .fn()
+      .mockRejectedValue(new QrMismatchedTransactionError());
+
+    await act(async () => {
+      renderWithProvider(
+        <BaseQrReader
+          {...defaultProps}
+          isReadingWallet={false}
+          expectedUrTypes={SIGNING_EXPECTED_UR_TYPES}
+          handleSuccess={handleSuccess}
+        />,
+      );
+    });
+
+    await waitFor(() => {
+      expect(
+        screen.getByTestId('qr-error-mismatchedTransaction-signing'),
+      ).toBeInTheDocument();
+    });
+    expect(
+      screen.getByText(messages.qrErrorMismatchedTransactionTitle.message),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(messages.qrErrorMismatchedTransactionBody.message),
+    ).toBeInTheDocument();
+    expect(defaultProps.setErrorActive).toHaveBeenCalledWith(true);
   });
 
   // ---- Cancel & Try Again on error UI ------------------------------------

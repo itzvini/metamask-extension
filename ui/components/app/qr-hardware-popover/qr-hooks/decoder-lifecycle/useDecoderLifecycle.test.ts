@@ -5,7 +5,7 @@ import {
   PAIRING_EXPECTED_UR_TYPES,
   SIGNING_EXPECTED_UR_TYPES,
 } from '../../base-qr-reader';
-import { ScanErrorCategory } from '../../qr-utils/qr-utils';
+import { ScanErrorCategory, QrMismatchedTransactionError } from '../../qr-utils/qr-utils';
 import type { DecoderCallbacks } from '../qr-hooks.types';
 import { useDecoderLifecycle } from './useDecoderLifecycle';
 
@@ -352,6 +352,43 @@ describe('useDecoderLifecycle', () => {
 
       await new Promise(process.nextTick);
       expect(mockSetError).toHaveBeenCalledWith(rejectError);
+      expect(mockSetScanError).not.toHaveBeenCalled();
+    });
+
+    it('calls setScanError when handleSuccess rejects with mismatched transaction', async () => {
+      const mockInstance = {
+        isComplete: jest
+          .fn()
+          .mockReturnValueOnce(false)
+          .mockReturnValueOnce(true),
+        isError: jest.fn().mockReturnValue(false),
+        receivePart: jest.fn(),
+        estimatedPercentComplete: jest.fn().mockReturnValue(1),
+        resultUR: jest.fn().mockReturnValue({ type: UrType.EthSignature }),
+      };
+      mockURDecoder.mockImplementation(
+        () => mockInstance as unknown as URDecoder,
+      );
+
+      const failingHandleSuccess = jest
+        .fn()
+        .mockRejectedValue(new QrMismatchedTransactionError());
+      const { result } = renderDecoderHook({
+        ...defaultProps,
+        handleSuccess: failingHandleSuccess,
+        expectedUrTypes: SIGNING_EXPECTED_UR_TYPES,
+      });
+
+      act(() => {
+        result.current.handleScan('final-frame');
+      });
+
+      await new Promise(process.nextTick);
+      expect(mockSetScanError).toHaveBeenCalledWith({
+        category: ScanErrorCategory.MismatchedSignId,
+        isUrFormat: true,
+      });
+      expect(mockSetError).not.toHaveBeenCalled();
     });
   });
 

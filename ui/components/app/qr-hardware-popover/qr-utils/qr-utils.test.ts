@@ -5,6 +5,8 @@ import {
 import { QrErrorType } from '../qr-error-content';
 import {
   classifyScanResult,
+  isQrMismatchedTransactionError,
+  QrMismatchedTransactionError,
   scanCategoryToQrErrorType,
   ScanErrorCategory,
   type ScanClassificationInput,
@@ -472,6 +474,12 @@ describe('scanCategoryToQrErrorType', () => {
     );
   });
 
+  it('maps MismatchedSignId to MismatchedTransaction', () => {
+    expect(scanCategoryToQrErrorType(ScanErrorCategory.MismatchedSignId)).toBe(
+      QrErrorType.MismatchedTransaction,
+    );
+  });
+
   it('falls back to UrDecodeError for unknown categories', () => {
     const unknownCategory = 'future_category' as never;
     expect(scanCategoryToQrErrorType(unknownCategory)).toBe(
@@ -515,5 +523,19 @@ describe('ScanErrorClassification type discrimination', () => {
       expect(result.rawMessage).toBe('crash');
       expect(typeof result.isUrFormat).toBe('boolean');
     }
+  });
+});
+
+describe('QrMismatchedTransactionError', () => {
+  it('identifies the custom mismatched transaction error', () => {
+    const error = new QrMismatchedTransactionError();
+
+    expect(error).toBeInstanceOf(Error);
+    expect(isQrMismatchedTransactionError(error)).toBe(true);
+  });
+
+  it('returns false for generic errors', () => {
+    expect(isQrMismatchedTransactionError(new Error('other'))).toBe(false);
+    expect(isQrMismatchedTransactionError('not-an-error')).toBe(false);
   });
 });
