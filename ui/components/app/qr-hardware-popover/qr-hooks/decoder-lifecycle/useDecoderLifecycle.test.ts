@@ -5,7 +5,10 @@ import {
   PAIRING_EXPECTED_UR_TYPES,
   SIGNING_EXPECTED_UR_TYPES,
 } from '../../base-qr-reader';
-import { ScanErrorCategory, QrMismatchedTransactionError } from '../../qr-utils/qr-utils';
+import {
+  ScanErrorCategory,
+  QrMismatchedTransactionError,
+} from '../../qr-utils/qr-utils';
 import type { DecoderCallbacks } from '../qr-hooks.types';
 import { useDecoderLifecycle } from './useDecoderLifecycle';
 

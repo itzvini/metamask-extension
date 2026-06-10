@@ -55,8 +55,9 @@ jest.mock('@ngraveio/bc-ur', () => {
     ...actual,
     URDecoder: jest
       .fn()
-      .mockImplementation((...args: ConstructorParameters<typeof RealURDecoder>) =>
-        new RealURDecoder(...args),
+      .mockImplementation(
+        (...args: ConstructorParameters<typeof RealURDecoder>) =>
+          new RealURDecoder(...args),
       ),
   };
 });
@@ -115,9 +116,11 @@ describe('BaseQrReader', () => {
     jest.clearAllMocks();
     mockURDecoder.mockImplementation(
       (...args: ConstructorParameters<typeof URDecoder>) =>
-        new (jest.requireActual('@ngraveio/bc-ur') as typeof import('@ngraveio/bc-ur')).URDecoder(
-          ...args,
-        ),
+        new (
+          jest.requireActual(
+            '@ngraveio/bc-ur',
+          ) as typeof import('@ngraveio/bc-ur')
+        ).URDecoder(...args),
     );
     mockGetEnvironmentType.mockReturnValue(ENVIRONMENT_TYPE_FULLSCREEN);
     // @ts-expect-error mocking platform

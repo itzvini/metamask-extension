@@ -7785,6 +7785,14 @@
     "message": "Camera access needed",
     "description": "Title when the camera permission dialog was dismissed without a choice."
   },
+  "qrErrorMismatchedTransactionBody": {
+    "message": "This QR code is for a different transaction. Cancel and try again, making sure to scan the QR code shown in MetaMask with your hardware wallet first.",
+    "description": "Body text when a signature QR belongs to a previous transaction."
+  },
+  "qrErrorMismatchedTransactionTitle": {
+    "message": "Wrong QR code",
+    "description": "Title shown when a signature QR belongs to a different transaction."
+  },
   "qrErrorNonUrPairingBody": {
     "message": "Go back to your hardware wallet and find the option to share or export your accounts, choose MetaMask, then scan the QR code.",
     "description": "Body text for the non-UR QR code error during pairing."
@@ -7824,14 +7832,6 @@
   "qrErrorWrongUrTypeSigningTitle": {
     "message": "Wrong QR code",
     "description": "Title shown when the UR type does not match what is expected during signing."
-  },
-  "qrErrorMismatchedTransactionBody": {
-    "message": "This QR code is for a different transaction. Cancel and try again, making sure to scan the QR code shown in MetaMask with your hardware wallet first.",
-    "description": "Body text when a signature QR belongs to a previous transaction."
-  },
-  "qrErrorMismatchedTransactionTitle": {
-    "message": "Wrong QR code",
-    "description": "Title shown when a signature QR belongs to a different transaction."
   },
   "queued": {
     "message": "Queued"
