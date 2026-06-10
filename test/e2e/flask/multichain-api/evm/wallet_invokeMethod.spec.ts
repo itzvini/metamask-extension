@@ -168,12 +168,14 @@ describe('Multichain API', function () {
             `return window.ethereum.request(${requestAccountRequest})`,
           );
 
-          await driver.waitUntilXWindowHandles(3);
+          await driver.waitForWindowWithTitleToBePresent(WINDOW_TITLES.Dialog);
+
           await driver.switchToWindowWithTitle(WINDOW_TITLES.Dialog);
 
           const connectAccountConfirmation = new ConnectAccountConfirmation(
             driver,
           );
+
           await connectAccountConfirmation.checkPageIsLoaded();
           await connectAccountConfirmation.confirmConnect();
           await driver.switchToWindowWithTitle(
@@ -300,6 +302,7 @@ describe('Multichain API', function () {
             fixtures: new FixtureBuilderV2()
               .withNetworkControllerTripleNode()
               .withAssetsController(EXTRA_LOCAL_ANVIL_ASSETS_CONTROLLER)
+              .withPreferencesController({ securityAlertsEnabled: false })
               .build(),
             ...DEFAULT_MULTICHAIN_TEST_DAPP_FIXTURE_OPTIONS,
           },
@@ -378,7 +381,9 @@ describe('Multichain API', function () {
               if (i < EVM_SCOPES.length - 2) {
                 await confirmation.clickFooterConfirmButton();
               } else {
-                await confirmation.clickFooterConfirmButtonAndAndWaitForWindowToClose();
+                const dialogHandle = await driver.getCurrentWindowHandle();
+                await confirmation.clickFooterConfirmButton();
+                await driver.waitForWindowToClose(dialogHandle);
               }
             }
 
@@ -406,6 +411,7 @@ describe('Multichain API', function () {
             fixtures: new FixtureBuilderV2()
               .withNetworkControllerTripleNode()
               .withAssetsController(EXTRA_LOCAL_ANVIL_ASSETS_CONTROLLER)
+              .withPreferencesController({ securityAlertsEnabled: false })
               .build(),
             ...DEFAULT_MULTICHAIN_TEST_DAPP_FIXTURE_OPTIONS,
           },
@@ -478,17 +484,18 @@ describe('Multichain API', function () {
               currentNetworks.add(currentNetworkName);
 
               if (i < totalNumberOfScopes - 2) {
-                // First 2 confirmations: verify navigation and confirm
                 await confirmation.checkPageNumbers(
                   1,
                   totalNumberOfScopes - i - 1,
                 );
                 await confirmation.clickFooterConfirmButton();
               } else {
-                // Last confirmation: confirm and wait for window to close
-                await confirmation.clickFooterConfirmButtonAndAndWaitForWindowToClose();
+                const dialogHandle = await driver.getCurrentWindowHandle();
+                await confirmation.clickFooterConfirmButton();
+                await driver.waitForWindowToClose(dialogHandle);
               }
             }
+            await driver.waitUntilXWindowHandles(2);
 
             // Verify all expected networks were seen
             assert.equal(
