@@ -296,6 +296,9 @@
   "activity_contractInteraction_pending_title": {
     "message": "Interaksi sedang berlangsung"
   },
+  "activity_contractInteraction_success_title": {
+    "message": "Interaksi kontrak"
+  },
   "activity_convert_failed_description": {
     "message": "Konversi gagal"
   },
@@ -366,6 +369,12 @@
   "activity_lendingDeposit_failed_title": {
     "message": "Deposit gagal"
   },
+  "activity_lendingDeposit_pending_title": {
+    "message": "Deposit pinjaman"
+  },
+  "activity_lendingDeposit_success_title": {
+    "message": "Deposit pinjaman"
+  },
   "activity_lendingWithdrawal_failed_description": {
     "message": "Penarikan gagal"
   },
@@ -415,6 +424,17 @@
   },
   "activity_marketShort_success_title": {
     "message": "Posisi short ditutup - pasar"
+  },
+  "activity_nftBuy_failed_title": {
+    "message": "Pembelian gagal"
+  },
+  "activity_nftBuy_pending_title": {
+    "message": "Membeli $1",
+    "description": "$1 is the NFT token symbol"
+  },
+  "activity_nftBuy_success_title": {
+    "message": "Dibeli senilai $1",
+    "description": "$1 is the NFT token symbol"
   },
   "activity_nftMint_failed_title": {
     "message": "Pencetakan gagal"
@@ -1690,6 +1710,39 @@
   },
   "basicFunctionalityRequired_toggleLabel": {
     "message": "Fungsionalitas dasar"
+  },
+  "batchSell": {
+    "message": "Penjualan Massal"
+  },
+  "batchSellEmptyStateDescription": {
+    "message": "Tidak punya token? Tidak masalah. Jelajahi dan beli token untuk dijual secara massal."
+  },
+  "batchSellGetNewQuotes": {
+    "message": "Dapatkan kuotasi baru"
+  },
+  "batchSellHighRateAlert": {
+    "message": "Peringatan harga tinggi"
+  },
+  "batchSellHightRateAlertModalDescription": {
+    "message": "Menjual satu token secara massal dapat menghasilkan harga yang lebih tinggi. Ingin melakukan swap saja?"
+  },
+  "batchSellMinimumReceiveExplanation": {
+    "message": "Jumlah minimum yang akan Anda terima jika harga berubah selama transaksi diproses, berdasarkan toleransi selip. Ini merupakan estimasi dari penyedia likuiditas kami. Jumlah akhir dapat berbeda."
+  },
+  "batchSellNetworkFeeTooltip": {
+    "message": "Biaya jaringan bergantung pada seberapa sibuk jaringan dan seberapa rumit transaksi Anda."
+  },
+  "batchSellReceiveStablecoin": {
+    "message": "Pilih stablecoin"
+  },
+  "batchSellSelectHeaderSubtitle": {
+    "message": "Semua token harus berada di jaringan yang sama."
+  },
+  "batchSellSelectHeaderTitle": {
+    "message": "Pilih maksimal 5 token"
+  },
+  "batchSellSlippageDescription": {
+    "message": "Transaksi Anda tidak akan berhasil jika harga berubah lebih dari persentase selip."
   },
   "bestQuote": {
     "message": "Kuotasi terbaik"
@@ -5576,6 +5629,9 @@
   "noOptionsAvailableMessage": {
     "message": "Rute perdagangan ini tidak tersedia untuk saat ini. Coba ubah jumlah, jaringan, atau token, dan kami akan menemukan opsi terbaik."
   },
+  "noQuoteAvailable": {
+    "message": "Kuotasi tidak tersedia"
+  },
   "noSnaps": {
     "message": "Belum ada snap yang diinstal."
   },
@@ -6585,6 +6641,12 @@
   "perpsCloseAll": {
     "message": "Tutup semua"
   },
+  "perpsCloseAllDescription": {
+    "message": "Kami akan menutup semua posisi terbuka pada harga pasar saat ini."
+  },
+  "perpsCloseAllPositions": {
+    "message": "Tutup semua posisi"
+  },
   "perpsCloseAmount": {
     "message": "Jumlah penutupan"
   },
@@ -6736,6 +6798,9 @@
   },
   "perpsInsufficientMargin": {
     "message": "Margin tidak cukup untuk membuat order ini."
+  },
+  "perpsKeepPositions": {
+    "message": "Pertahankan posisi"
   },
   "perpsLearnBasics": {
     "message": "Pelajari dasar-dasar perp"
@@ -8222,6 +8287,9 @@
   },
   "selectedAccountMismatch": {
     "message": "Akun yang berbeda dipilih"
+  },
+  "sellAll": {
+    "message": "Jual semua"
   },
   "send": {
     "message": "Kirim"
@@ -10197,6 +10265,9 @@
   "total": {
     "message": "Total"
   },
+  "totalReceived": {
+    "message": "Total yang diterima"
+  },
   "totalVolume": {
     "message": "Volume total"
   },
@@ -10761,6 +10832,9 @@
   "yes": {
     "message": "Ya"
   },
+  "yesSwap": {
+    "message": "Ya, swap"
+  },
   "you": {
     "message": "Anda"
   },
@@ -10773,6 +10847,9 @@
   "youReceived": {
     "message": "Anda menerima",
     "description": "Label indicating the amount and asset the user received."
+  },
+  "youSell": {
+    "message": "Anda menjual"
   },
   "youSent": {
     "message": "Anda mengirim",

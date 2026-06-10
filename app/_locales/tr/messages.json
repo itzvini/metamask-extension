@@ -296,6 +296,9 @@
   "activity_contractInteraction_pending_title": {
     "message": "Etkileşim sürüyor"
   },
+  "activity_contractInteraction_success_title": {
+    "message": "Sözleşme Etkileşimi"
+  },
   "activity_convert_failed_description": {
     "message": "Dönüştürme işlemi başarısız oldu"
   },
@@ -366,6 +369,12 @@
   "activity_lendingDeposit_failed_title": {
     "message": "Para yatırma işlemi başarısız oldu"
   },
+  "activity_lendingDeposit_pending_title": {
+    "message": "Borç verme para yatırma işlemi"
+  },
+  "activity_lendingDeposit_success_title": {
+    "message": "Borç verme para yatırma işlemi"
+  },
   "activity_lendingWithdrawal_failed_description": {
     "message": "Para çekme işlemi başarısız"
   },
@@ -415,6 +424,17 @@
   },
   "activity_marketShort_success_title": {
     "message": "Short kapatıldı - piyasa"
+  },
+  "activity_nftBuy_failed_title": {
+    "message": "Alış işlemi başarısız oldu"
+  },
+  "activity_nftBuy_pending_title": {
+    "message": "$1 alınıyor",
+    "description": "$1 is the NFT token symbol"
+  },
+  "activity_nftBuy_success_title": {
+    "message": "$1 satın alındı",
+    "description": "$1 is the NFT token symbol"
   },
   "activity_nftMint_failed_title": {
     "message": "Mint işlemi başarısız oldu"
@@ -1690,6 +1710,39 @@
   },
   "basicFunctionalityRequired_toggleLabel": {
     "message": "Temel işlevsellik"
+  },
+  "batchSell": {
+    "message": "Toplu Satış"
+  },
+  "batchSellEmptyStateDescription": {
+    "message": "Token yok. Sorun değil. Toplu satış için tokenları keşfedin ve satın alın."
+  },
+  "batchSellGetNewQuotes": {
+    "message": "Yeni teklifler al"
+  },
+  "batchSellHighRateAlert": {
+    "message": "Yüksek oran uyarısı"
+  },
+  "batchSellHightRateAlertModalDescription": {
+    "message": "Tek bir tokenın toplu satışı daha yüksek bir orana neden olabilir. Onun yerine takas işlemi gerçekleştirmek ister misiniz?"
+  },
+  "batchSellMinimumReceiveExplanation": {
+    "message": "Kayma toleransınıza göre işleminiz gerçekleştirilirken fiyat değişirse alacağınız minimum tutar. Bu, likidite sağlayıcılarımızdan alınan bir tahmindir. Nihai tutarlar değişiklik gösterebilir."
+  },
+  "batchSellNetworkFeeTooltip": {
+    "message": "Ağ ücretleri, ağın yoğunluğuna ve işlemin karmaşıklığına bağlıdır."
+  },
+  "batchSellReceiveStablecoin": {
+    "message": "Bir stabil kripto para seçin"
+  },
+  "batchSellSelectHeaderSubtitle": {
+    "message": "Tüm tokenların aynı ağda olması gerekir."
+  },
+  "batchSellSelectHeaderTitle": {
+    "message": "En fazla 5 token seçin"
+  },
+  "batchSellSlippageDescription": {
+    "message": "Fiyat kayma yüzdesinden daha fazla değişirse işleminiz gerçekleşmez."
   },
   "bestQuote": {
     "message": "En iyi teklif"
@@ -5576,6 +5629,9 @@
   "noOptionsAvailableMessage": {
     "message": "Bu işlem yolu şu anda mevcut değil. Miktarı, ağı veya tokeni değiştirmeyi deneyin ve en iyi seçeneği bulalım."
   },
+  "noQuoteAvailable": {
+    "message": "Teklif mevcut değil"
+  },
   "noSnaps": {
     "message": "Yüklü snapiniz yok."
   },
@@ -6585,6 +6641,12 @@
   "perpsCloseAll": {
     "message": "Tümünü kapat"
   },
+  "perpsCloseAllDescription": {
+    "message": "Tüm açık pozisyonlarınızı güncel piyasa fiyatından kapatacağız."
+  },
+  "perpsCloseAllPositions": {
+    "message": "Tüm pozisyonları kapat"
+  },
   "perpsCloseAmount": {
     "message": "Kapanış tutarı"
   },
@@ -6736,6 +6798,9 @@
   },
   "perpsInsufficientMargin": {
     "message": "Bu emri vermek için yeterli marj yok."
+  },
+  "perpsKeepPositions": {
+    "message": "Pozisyonları tut"
   },
   "perpsLearnBasics": {
     "message": "Sürekli vadeli işlem sözleşmeleri hakkındaki temel bilgileri öğrenin"
@@ -8222,6 +8287,9 @@
   },
   "selectedAccountMismatch": {
     "message": "Farklı hesap seçildi"
+  },
+  "sellAll": {
+    "message": "Tümünü sat"
   },
   "send": {
     "message": "Gönder"
@@ -10197,6 +10265,9 @@
   "total": {
     "message": "Toplam"
   },
+  "totalReceived": {
+    "message": "Toplam alınan"
+  },
   "totalVolume": {
     "message": "Toplam hacim"
   },
@@ -10761,6 +10832,9 @@
   "yes": {
     "message": "Evet"
   },
+  "yesSwap": {
+    "message": "Evet, takas et"
+  },
   "you": {
     "message": "Siz"
   },
@@ -10773,6 +10847,9 @@
   "youReceived": {
     "message": "Aldığınız",
     "description": "Label indicating the amount and asset the user received."
+  },
+  "youSell": {
+    "message": "Sattığınız"
   },
   "youSent": {
     "message": "Gönderdiğiniz",

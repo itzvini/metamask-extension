@@ -296,6 +296,9 @@
   "activity_contractInteraction_pending_title": {
     "message": "操作中です"
   },
+  "activity_contractInteraction_success_title": {
+    "message": "コントラクトインタラクション"
+  },
   "activity_convert_failed_description": {
     "message": "換金に失敗しました"
   },
@@ -366,6 +369,12 @@
   "activity_lendingDeposit_failed_title": {
     "message": "デポジット失敗"
   },
+  "activity_lendingDeposit_pending_title": {
+    "message": "レンディング用デポジット"
+  },
+  "activity_lendingDeposit_success_title": {
+    "message": "レンディング用デポジット"
+  },
   "activity_lendingWithdrawal_failed_description": {
     "message": "出金失敗"
   },
@@ -415,6 +424,17 @@
   },
   "activity_marketShort_success_title": {
     "message": "ショートをクローズしました - マーケット"
+  },
+  "activity_nftBuy_failed_title": {
+    "message": "購入に失敗しました"
+  },
+  "activity_nftBuy_pending_title": {
+    "message": "$1を購入しています",
+    "description": "$1 is the NFT token symbol"
+  },
+  "activity_nftBuy_success_title": {
+    "message": "$1を購入しました",
+    "description": "$1 is the NFT token symbol"
   },
   "activity_nftMint_failed_title": {
     "message": "ミントに失敗しました"
@@ -1690,6 +1710,39 @@
   },
   "basicFunctionalityRequired_toggleLabel": {
     "message": "基本機能"
+  },
+  "batchSell": {
+    "message": "一括売却"
+  },
+  "batchSellEmptyStateDescription": {
+    "message": "トークンがありません。でも問題ありません。一括売却するトークンを検索して購入しましょう。"
+  },
+  "batchSellGetNewQuotes": {
+    "message": "新しいクォートを入手"
+  },
+  "batchSellHighRateAlert": {
+    "message": "割高レートに関するアラート"
+  },
+  "batchSellHightRateAlertModalDescription": {
+    "message": "一括売却するトークンが1種類の場合は、レートが高くなる可能性があります。代わりにスワップを行いますか？"
+  },
+  "batchSellMinimumReceiveExplanation": {
+    "message": "トランザクションの処理中に価格が変動した場合に、お客様のスリッページ許容値に基づいて受け取る最低額です。これは流動性プロバイダーからの見積もりであり、最終的な金額は異なる場合があります。"
+  },
+  "batchSellNetworkFeeTooltip": {
+    "message": "ネットワーク手数料は、ネットワークの混雑状況とトランザクションの複雑さによって異なります。"
+  },
+  "batchSellReceiveStablecoin": {
+    "message": "ステーブルコインを選択"
+  },
+  "batchSellSelectHeaderSubtitle": {
+    "message": "すべてのトークンが同一ネットワーク上にある必要があります。"
+  },
+  "batchSellSelectHeaderTitle": {
+    "message": "トークンを最大5つまでお選びください"
+  },
+  "batchSellSlippageDescription": {
+    "message": "価格がスリッページの割合を超えて変動した場合、トランザクションは処理されません。"
   },
   "bestQuote": {
     "message": "最も有利なクォート"
@@ -5576,6 +5629,9 @@
   "noOptionsAvailableMessage": {
     "message": "この取引ルートは現在使用できません。金額、ネットワーク、またはトークンを変更すれば、最適なオプションをお探しします。"
   },
+  "noQuoteAvailable": {
+    "message": "クォートが利用できません"
+  },
   "noSnaps": {
     "message": "snapがインストールされていません"
   },
@@ -6585,6 +6641,12 @@
   "perpsCloseAll": {
     "message": "すべてクローズ"
   },
+  "perpsCloseAllDescription": {
+    "message": "すべての未決済のポジションを現在の市場価格でクローズします。"
+  },
+  "perpsCloseAllPositions": {
+    "message": "すべてのポジションをクローズ"
+  },
   "perpsCloseAmount": {
     "message": "クローズ金額"
   },
@@ -6736,6 +6798,9 @@
   },
   "perpsInsufficientMargin": {
     "message": "この注文に十分な証拠金がありません。"
+  },
+  "perpsKeepPositions": {
+    "message": "ポジションをキープ"
   },
   "perpsLearnBasics": {
     "message": "パーペチュアルの基本"
@@ -8218,6 +8283,9 @@
   },
   "selectedAccountMismatch": {
     "message": "別のアカウントが選択されました"
+  },
+  "sellAll": {
+    "message": "すべて売却"
   },
   "send": {
     "message": "送金"
@@ -10193,6 +10261,9 @@
   "total": {
     "message": "合計"
   },
+  "totalReceived": {
+    "message": "受取額合計"
+  },
   "totalVolume": {
     "message": "トークン数"
   },
@@ -10757,6 +10828,9 @@
   "yes": {
     "message": "はい"
   },
+  "yesSwap": {
+    "message": "はい、スワップを行います"
+  },
   "you": {
     "message": "ユーザー"
   },
@@ -10769,6 +10843,9 @@
   "youReceived": {
     "message": "受取額:",
     "description": "Label indicating the amount and asset the user received."
+  },
+  "youSell": {
+    "message": "売却"
   },
   "youSent": {
     "message": "送金額:",

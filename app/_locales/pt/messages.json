@@ -296,6 +296,9 @@
   "activity_contractInteraction_pending_title": {
     "message": "Interação em andamento"
   },
+  "activity_contractInteraction_success_title": {
+    "message": "Interação com o contrato"
+  },
   "activity_convert_failed_description": {
     "message": "Falha na conversão"
   },
@@ -366,6 +369,12 @@
   "activity_lendingDeposit_failed_title": {
     "message": "Falha no depósito"
   },
+  "activity_lendingDeposit_pending_title": {
+    "message": "Depósito de empréstimo"
+  },
+  "activity_lendingDeposit_success_title": {
+    "message": "Depósito de empréstimo"
+  },
   "activity_lendingWithdrawal_failed_description": {
     "message": "Falha ao sacar"
   },
@@ -415,6 +424,17 @@
   },
   "activity_marketShort_success_title": {
     "message": "Posição short fechada - mercado"
+  },
+  "activity_nftBuy_failed_title": {
+    "message": "Comprar falhou"
+  },
+  "activity_nftBuy_pending_title": {
+    "message": "Comprando $1",
+    "description": "$1 is the NFT token symbol"
+  },
+  "activity_nftBuy_success_title": {
+    "message": "Comprou $1",
+    "description": "$1 is the NFT token symbol"
   },
   "activity_nftMint_failed_title": {
     "message": "Falha ao mintar"
@@ -1690,6 +1710,39 @@
   },
   "basicFunctionalityRequired_toggleLabel": {
     "message": "Funcionalidade básica"
+  },
+  "batchSell": {
+    "message": "Venda em lote"
+  },
+  "batchSellEmptyStateDescription": {
+    "message": "Sem tokens? Sem problema. Explore e compre tokens para vender em lote."
+  },
+  "batchSellGetNewQuotes": {
+    "message": "Obter novas cotações"
+  },
+  "batchSellHighRateAlert": {
+    "message": "Alerta de taxa alta"
+  },
+  "batchSellHightRateAlertModalDescription": {
+    "message": "A venda em lote de apenas um token pode resultar em uma taxa mais alta. Em vez disso, quer fazer uma troca?"
+  },
+  "batchSellMinimumReceiveExplanation": {
+    "message": "O valor mínimo que você receberá em caso de mudança do preço durante o processamento da sua transação, com base em sua tolerância ao slippage. Essa é uma estimativa dos nossos provedores de liquidez. Os valores finais podem ser diferentes."
+  },
+  "batchSellNetworkFeeTooltip": {
+    "message": "As taxas de rede dependem do nível de atividade da rede e da complexidade da sua transação."
+  },
+  "batchSellReceiveStablecoin": {
+    "message": "Selecione uma moeda estável"
+  },
+  "batchSellSelectHeaderSubtitle": {
+    "message": "É necessário que todos os tokens estejam na mesma rede."
+  },
+  "batchSellSelectHeaderTitle": {
+    "message": "Selecione até 5 tokens"
+  },
+  "batchSellSlippageDescription": {
+    "message": "Sua transação não será concluída se a variação de preço for maior que a porcentagem de slippage."
   },
   "bestQuote": {
     "message": "Melhor cotação"
@@ -5572,6 +5625,9 @@
   "noOptionsAvailableMessage": {
     "message": "Esta rota de negociação não está disponível no momento. Tente alterar a quantia, rede ou token e encontraremos a melhor opção."
   },
+  "noQuoteAvailable": {
+    "message": "Nenhuma cotação disponível"
+  },
   "noSnaps": {
     "message": "Você não tem nenhum snap instalado."
   },
@@ -6581,6 +6637,12 @@
   "perpsCloseAll": {
     "message": "Encerrar tudo"
   },
+  "perpsCloseAllDescription": {
+    "message": "Encerraremos todas as suas posições em aberto pelo preço de mercado atual."
+  },
+  "perpsCloseAllPositions": {
+    "message": "Encerrar todas as posições"
+  },
   "perpsCloseAmount": {
     "message": "Valor de encerramento"
   },
@@ -6732,6 +6794,9 @@
   },
   "perpsInsufficientMargin": {
     "message": "Margem insuficiente para executar esta ordem."
+  },
+  "perpsKeepPositions": {
+    "message": "Manter posições"
   },
   "perpsLearnBasics": {
     "message": "Aprenda o básico sobre perps"
@@ -8214,6 +8279,9 @@
   },
   "selectedAccountMismatch": {
     "message": "Conta diferente selecionada"
+  },
+  "sellAll": {
+    "message": "Vender tudo"
   },
   "send": {
     "message": "Enviar"
@@ -10189,6 +10257,9 @@
   "total": {
     "message": "Total"
   },
+  "totalReceived": {
+    "message": "Total recebido"
+  },
   "totalVolume": {
     "message": "Volume total"
   },
@@ -10753,6 +10824,9 @@
   "yes": {
     "message": "Sim"
   },
+  "yesSwap": {
+    "message": "Sim, trocar"
+  },
   "you": {
     "message": "Você"
   },
@@ -10765,6 +10839,9 @@
   "youReceived": {
     "message": "Você recebeu",
     "description": "Label indicating the amount and asset the user received."
+  },
+  "youSell": {
+    "message": "Você vende"
   },
   "youSent": {
     "message": "Você enviou",

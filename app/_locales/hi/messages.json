@@ -296,6 +296,9 @@
   "activity_contractInteraction_pending_title": {
     "message": "इंटरेक्शन प्रोग्रेस में है"
   },
+  "activity_contractInteraction_success_title": {
+    "message": "कॉन्ट्रैक्ट इंटरैक्शन"
+  },
   "activity_convert_failed_description": {
     "message": "कन्वर्शन नहीं हो पाया"
   },
@@ -366,6 +369,12 @@
   "activity_lendingDeposit_failed_title": {
     "message": "डिपॉज़िट नहीं हो पाया"
   },
+  "activity_lendingDeposit_pending_title": {
+    "message": "डिपॉज़िट उधार दिया जा रहा है"
+  },
+  "activity_lendingDeposit_success_title": {
+    "message": "डिपॉज़िट उधार दिया जा रहा है"
+  },
   "activity_lendingWithdrawal_failed_description": {
     "message": "विदड्रॉवल नहीं हो पाया"
   },
@@ -415,6 +424,17 @@
   },
   "activity_marketShort_success_title": {
     "message": "शॉर्ट क्लोज़ किया जा रहा है - मार्केट क्लोज़"
+  },
+  "activity_nftBuy_failed_title": {
+    "message": "खरीदना नहीं हो पाया"
+  },
+  "activity_nftBuy_pending_title": {
+    "message": "$1 खरीद रहे हैं",
+    "description": "$1 is the NFT token symbol"
+  },
+  "activity_nftBuy_success_title": {
+    "message": "$1 खरीदा गया",
+    "description": "$1 is the NFT token symbol"
   },
   "activity_nftMint_failed_title": {
     "message": "मिंट नहीं हो पाया"
@@ -1690,6 +1710,39 @@
   },
   "basicFunctionalityRequired_toggleLabel": {
     "message": "बेसिक फंक्शनलिटी"
+  },
+  "batchSell": {
+    "message": "बैच सेल"
+  },
+  "batchSellEmptyStateDescription": {
+    "message": "कोई टोकन नहीं। कोई प्रॉब्लम नहीं। बैच सेल के लिए टोकन एक्सप्लोर करें और खरीदें।"
+  },
+  "batchSellGetNewQuotes": {
+    "message": "नए उद्धरण प्राप्त करें"
+  },
+  "batchSellHighRateAlert": {
+    "message": "हाई रेट अलर्ट"
+  },
+  "batchSellHightRateAlertModalDescription": {
+    "message": "एक टोकन बैच में बेचने पर रेट ज़्यादा हो सकता है। क्या आप इसके बजाय स्वैप करना चाहते हैं?"
+  },
+  "batchSellMinimumReceiveExplanation": {
+    "message": "आपके ट्रांसेक्शन के प्रोसेस होने के दौरान प्राइस बदलने पर जो न्यूनतम राशि आपको प्राप्त होगी, वह आपके स्लिपेज (slippage) टॉलरेंस पर आधारित है। यह हमारे लिक्विडिटी प्रदाताओं से एक अनुमान है। अंतिम राशि भिन्न हो सकती है।"
+  },
+  "batchSellNetworkFeeTooltip": {
+    "message": "नेटवर्क फीस इस बात पर निर्भर करते हैं कि नेटवर्क कितना व्यस्त है और आपका ट्रांसेक्शन कितना जटिल है।"
+  },
+  "batchSellReceiveStablecoin": {
+    "message": "एक स्टेबलकॉइन चुनें"
+  },
+  "batchSellSelectHeaderSubtitle": {
+    "message": "सभी टोकन एक ही नेटवर्क पर होने चाहिए।"
+  },
+  "batchSellSelectHeaderTitle": {
+    "message": "5 टोकन तक चुनें"
+  },
+  "batchSellSlippageDescription": {
+    "message": "अगर प्राइस स्लिपेज परसेंट से ज़्यादा बदल जाता है, तो आपका ट्रांसेक्शन पूरा नहीं होगा।"
   },
   "bestQuote": {
     "message": "सबसे अच्छी क्वोट"
@@ -5572,6 +5625,9 @@
   "noOptionsAvailableMessage": {
     "message": "यह ट्रेड रूट अभी उपलब्ध नहीं है। राशि, नेटवर्क या टोकन बदलने का प्रयास करें और हम सबसे अच्छा विकल्प ढूंढ लेंगे।"
   },
+  "noQuoteAvailable": {
+    "message": "कोई कोटेशन उपलब्ध नहीं है"
+  },
   "noSnaps": {
     "message": "आपके पास इंस्टाल किए गए Snap नहीं हैं।"
   },
@@ -6581,6 +6637,12 @@
   "perpsCloseAll": {
     "message": "सब बंद करें"
   },
+  "perpsCloseAllDescription": {
+    "message": "हम आपकी सभी ओपन पोज़िशन को वर्तमान मार्केट प्राइस पर बंद कर देंगे।"
+  },
+  "perpsCloseAllPositions": {
+    "message": "सभी पोज़िशन बंद करें"
+  },
   "perpsCloseAmount": {
     "message": "अमाउंट क्लोज़ करें"
   },
@@ -6732,6 +6794,9 @@
   },
   "perpsInsufficientMargin": {
     "message": "इस ऑर्डर को लगाने के लिए पर्याप्त मार्जिन नहीं है।"
+  },
+  "perpsKeepPositions": {
+    "message": "पोज़िशन्स रखें"
   },
   "perpsLearnBasics": {
     "message": "पर्प्स की मूल बातें सीखें"
@@ -8214,6 +8279,9 @@
   },
   "selectedAccountMismatch": {
     "message": "अलग खाता चुना गया"
+  },
+  "sellAll": {
+    "message": "सभी को बेचें"
   },
   "send": {
     "message": "भेजें"
@@ -10189,6 +10257,9 @@
   "total": {
     "message": "कुल"
   },
+  "totalReceived": {
+    "message": "टोटल प्राप्त हुआ"
+  },
   "totalVolume": {
     "message": "टोटल वॉल्यूम"
   },
@@ -10753,6 +10824,9 @@
   "yes": {
     "message": "हां"
   },
+  "yesSwap": {
+    "message": "हाँ, स्वैप करें"
+  },
   "you": {
     "message": "आप"
   },
@@ -10765,6 +10839,9 @@
   "youReceived": {
     "message": "आपको प्राप्त हुआ",
     "description": "Label indicating the amount and asset the user received."
+  },
+  "youSell": {
+    "message": "आप बेचते हैं"
   },
   "youSent": {
     "message": "आपने भेजा",
