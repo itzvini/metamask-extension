@@ -381,9 +381,7 @@ describe('Multichain API', function () {
               if (i < EVM_SCOPES.length - 2) {
                 await confirmation.clickFooterConfirmButton();
               } else {
-                const dialogHandle = await driver.getCurrentWindowHandle();
-                await confirmation.clickFooterConfirmButton();
-                await driver.waitForWindowToClose(dialogHandle);
+                await confirmation.clickFooterConfirmButtonAndAndWaitForWindowToClose();
               }
             }
 
@@ -490,9 +488,7 @@ describe('Multichain API', function () {
                 );
                 await confirmation.clickFooterConfirmButton();
               } else {
-                const dialogHandle = await driver.getCurrentWindowHandle();
-                await confirmation.clickFooterConfirmButton();
-                await driver.waitForWindowToClose(dialogHandle);
+                await confirmation.clickFooterConfirmButtonAndAndWaitForWindowToClose();
               }
             }
             await driver.waitUntilXWindowHandles(2);
